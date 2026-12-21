@@ -1,0 +1,10 @@
+services:
+  app:
+    build: .
+    image: about-me:latest
+    ports:
+      - "7860:7860"
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

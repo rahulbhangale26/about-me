@@ -1,0 +1,139 @@
+/* Clean light theme. Tokens match about_me/theme.py and the design canvas. */
+:root {
+  color-scheme: light;
+  --page: #F8FAFC;
+  --surface: #FFFFFF;
+  --subtle: #F1F5F9;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --text: #0F172A;
+  --text-2: #475569;
+  --text-3: #64748B;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: #EFF6FF;
+  --on-soft: #1E3A8A;
+  --error: #B42318;
+  --error-soft: #FEF3F2;
+  --display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --flow: linear-gradient(90deg, #2563EB, #7C3AED, #06B6D4, #2563EB, #7C3AED, #06B6D4, #2563EB);
+}
+
+/* ---- Page frame ---- */
+body, gradio-app { background: radial-gradient(1100px 420px at 50% -140px, #E0E7FF, var(--page) 72%) no-repeat, var(--page) !important; }
+.gradio-container { max-width: none !important; padding: 0 !important; font-family: Inter, system-ui, sans-serif; color: var(--text); }
+.gradio-container .main, .gradio-container .wrap, .gradio-container .contain { padding: 0 !important; max-width: none !important; }
+#header-slot, #footer-slot { padding: 0 !important; }
+#page { max-width: 1120px; width: 100%; margin: 0 auto; padding: 40px 24px; box-sizing: border-box; gap: 28px !important; }
+#layout { gap: 24px !important; align-items: flex-start; flex-wrap: wrap; }
+.gradio-container a { color: var(--accent-hover); }
+.gradio-container a:hover { color: var(--on-soft); }
+
+/* ---- Header and footer ---- */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+.site-header-inner, .site-footer-inner { max-width: 1120px; margin: 0 auto; padding: 14px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.identity { display: flex; align-items: center; gap: 12px; }
+.monogram { width: 40px; height: 40px; border-radius: 999px; background: var(--accent-soft); color: var(--on-soft); display: flex; align-items: center; justify-content: center; font: 600 15px var(--display); }
+.identity-text { display: flex; flex-direction: column; gap: 2px; }
+.identity-text .name { font-size: 15px; font-weight: 600; }
+.identity-text .role { font-size: 13px; color: var(--text-2); }
+.profile-links { display: flex; gap: 4px; }
+.gradio-container .profile-links a { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 14px; font-weight: 500; text-decoration: none; color: #334155; }
+.gradio-container .profile-links a:hover { background: var(--subtle); color: var(--text); }
+.site-footer { border-top: 1px solid var(--border); background: var(--surface); }
+.site-footer-inner { padding: 18px 24px; font-size: 13px; color: var(--text-2); }
+
+/* ---- Intro ---- */
+.intro { display: flex; flex-direction: column; gap: 10px; max-width: 720px; }
+.eyebrow, .section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.eyebrow { color: var(--accent-hover); }
+.section-label { color: var(--text-2); }
+.intro h1 { margin: 0; font: 600 36px/44px var(--display); letter-spacing: -0.01em; color: var(--text); }
+.intro p { margin: 0; font-size: 16px; line-height: 26px; color: var(--text-2); }
+
+/* ---- Chat card ---- */
+#chat-card { flex: 999 1 560px !important; min-width: 0 !important; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; gap: 0 !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px -12px rgba(37, 99, 235, 0.18); }
+.working-line, .still-line { height: 3px; }
+.conversation { padding: 24px; display: flex; flex-direction: column; gap: 20px; max-height: 640px; overflow-y: auto; }
+.bubble { align-self: flex-end; max-width: 80%; background: var(--accent); color: #FFFFFF; padding: 12px 16px; border-radius: 14px 14px 4px 14px; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+.msg-row { display: flex; gap: 12px; align-items: flex-start; }
+.avatar { flex-shrink: 0; width: 32px; height: 32px; border-radius: 999px; padding: 2px; box-sizing: border-box; background: var(--border); }
+.avatar span { width: 100%; height: 100%; border-radius: 999px; background: var(--subtle); color: #334155; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; }
+.avatar.working-ring span { background: var(--surface); }
+.msg-body { display: flex; flex-direction: column; gap: 14px; min-width: 0; flex: 1; }
+.answer { font-size: 15px; line-height: 24px; color: var(--text); overflow-wrap: anywhere; }
+.answer p, .answer ul, .answer ol { margin: 0 0 12px; }
+.answer > :last-child { margin-bottom: 0; }
+.answer ul, .answer ol { padding-left: 20px; }
+.sources { display: flex; flex-direction: column; gap: 8px; }
+.source-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.source-chip { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--page); font-size: 13px; color: #334155; }
+.source-chip:has(.role-tag) { padding-right: 6px; }
+.role-tag { padding: 2px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; color: #334155; }
+.role-built { background: var(--accent-soft); color: var(--on-soft); }
+.role-contributed { background: var(--subtle); border: 1px solid var(--border-strong); }
+.role-guided { background: var(--surface); border: 1px dashed #94A3B8; }
+.error-card { background: var(--error-soft); border: 1px solid #FECDCA; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
+.error-card strong { font-size: 14px; color: var(--error); }
+.error-card span { font-size: 13px; line-height: 20px; color: #7A271A; }
+
+/* ---- Working state: the moving gradient ---- */
+@keyframes flow { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+.working-ring, .working-line { background: var(--flow); background-size: 200% 100%; animation: flow 2.4s linear infinite; }
+.working-card-ring { flex: 1; min-width: 0; padding: 1.5px; border-radius: 14px; }
+.working-card { background: var(--surface); border-radius: 12.5px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.working-text { align-self: flex-start; font-size: 14px; font-weight: 600; background: linear-gradient(90deg, #1D4ED8, #6D28D9, #0E7490, #1D4ED8, #6D28D9, #0E7490, #1D4ED8); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 3s linear infinite; }
+.working-bar { height: 10px; border-radius: 6px; background: linear-gradient(90deg, #E2E8F0, #DBEAFE, #EDE9FE, #E2E8F0, #DBEAFE, #EDE9FE, #E2E8F0); background-size: 200% 100%; animation: flow 1.8s linear infinite; }
+.working-detail { font-size: 12px; line-height: 18px; color: var(--text-2); }
+@media (prefers-reduced-motion: reduce) {
+  .working-ring, .working-line, .working-text, .working-bar { animation: none; }
+}
+
+/* ---- Suggestions ---- */
+#suggestions { border-top: 1px solid var(--border); padding: 16px 24px; gap: 10px !important; }
+.suggest-label { font-size: 13px; font-weight: 500; color: var(--text-2); }
+#chips { gap: 8px !important; flex-wrap: wrap; }
+#chips .chip { flex: 0 0 auto !important; min-width: 0 !important; width: auto !important; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; font-weight: 400; box-shadow: none; }
+#chips .chip:hover { border-color: var(--border-strong); background: var(--page); }
+
+/* ---- Composer ---- */
+#composer { border-top: 1px solid var(--border); padding: 16px 24px 20px; gap: 8px !important; }
+#composer-row { gap: 8px !important; align-items: flex-end; flex-wrap: nowrap; }
+#question textarea { min-height: 48px; padding: 12px 16px; font-size: 15px; line-height: 22px; border-radius: 12px; }
+#ask { min-width: 88px !important; height: 48px; padding: 0 20px; border-radius: 12px; font-size: 15px; font-weight: 600; align-self: flex-end; }
+#ask:disabled { opacity: 0.6; }
+.helper { font-size: 12px; line-height: 18px; color: var(--text-3); }
+
+/* ---- Side panel ---- */
+#side { flex: 1 1 280px !important; min-width: 0 !important; }
+#side .html-container, #side .prose { display: flex; flex-direction: column; gap: 16px; }
+.side-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.side-card h2, .side-note h2 { margin: 0; font: 600 18px/24px var(--display); color: var(--text); }
+.side-note h2 { font: 600 14px/20px Inter, system-ui, sans-serif; }
+.side-card dl { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.side-card dl div { display: flex; flex-direction: column; gap: 2px; }
+.side-card dt { font-size: 12px; font-weight: 600; color: var(--text-2); }
+.side-card dd { margin: 0; font-size: 14px; line-height: 20px; color: var(--text); }
+.timeline { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 14px; }
+.timeline li { display: flex; flex-direction: column; gap: 2px; }
+.timeline span { font-size: 12px; color: var(--text-2); }
+.timeline strong { font-size: 14px; font-weight: 500; color: var(--text); }
+.side-note { background: var(--subtle); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
+.side-note p { margin: 0; font-size: 13px; line-height: 20px; color: var(--text-2); }
+
+/* ---- Gradio wrapper resets ---- */
+#composer .form { background: transparent !important; border: none !important; box-shadow: none !important; overflow: visible !important; }
+#question [data-testid="block-info"] { margin-bottom: 8px; font-size: 13px; font-weight: 500; color: var(--text-2); }
+.source-list { align-items: center; }
+.source-chip { line-height: 18px; white-space: nowrap; margin: 0 !important; }
+
+/* ---- Small screens ---- */
+#chips .chip { max-width: 100%; white-space: normal; text-align: left; height: auto; line-height: 20px; padding: 10px 16px; }
+@media (max-width: 640px) {
+  #page { padding: 24px 16px; gap: 20px !important; }
+  .intro h1 { font-size: 30px; line-height: 38px; }
+  #chat-card, #side { flex-basis: 100% !important; }
+  .conversation, #suggestions, #composer { padding-left: 16px !important; padding-right: 16px !important; }
+  .bubble { max-width: 90%; }
+}
